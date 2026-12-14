@@ -480,7 +480,7 @@ function EventsPage() {
       <PageHero
         eyebrow="Upcoming Events"
         title="What's happening at Willis Baptist."
-        body="Join us for these special services this October."
+        body="Join us for these special services this December."
       />
 
       <section className="section">
