@@ -174,32 +174,39 @@ export const beliefs = [
 
 export const upcomingEvents = [
   {
-    slug: "ladies-missionary-society-nov",
-    dateLabel: "Monday, November 9",
+    slug: "ladies-missionary-society-dec",
+    dateLabel: "Monday, December 7",
     title: "Ladies Missionary Society",
     body: "Women of the church gathering to pray for and encourage missionaries serving around the world.",
-    details: ["6:30 PM"],
-  },
-  {
-    slug: "board-fellowship",
-    dateLabel: "Saturday, November 14",
-    title: "Board Fellowship",
-    body: "A time of fellowship for the church board.",
-    details: ["6:30 PM"],
-  },
-  {
-    slug: "skate-night",
-    dateLabel: "Thursday, November 19",
-    title: "Skate Night",
-    body: "An evening of skating and fellowship at Sumpter Roller Rink.",
-    details: ["6:00-9:00 PM", "$7.00, including skate rental"],
-  },
-  {
-    slug: "thanksgiving-feast",
-    dateLabel: "Wednesday, November 25",
-    title: "Thanksgiving \"Feast\"",
-    body: "The church family gathers for a Thanksgiving meal together.",
     details: [],
+  },
+  {
+    slug: "willis-christmas-parade",
+    dateLabel: "Saturday, December 12",
+    title: "Willis Christmas Parade",
+    body: "The church joins the community for the Willis Christmas Parade.",
+    details: [],
+  },
+  {
+    slug: "skate-night-dec",
+    dateLabel: "Thursday, December 17",
+    title: "Skate Night",
+    body: "An evening of skating and fellowship.",
+    details: ["6:00-9:00 PM", "$7.00 per person"],
+  },
+  {
+    slug: "christmas-program",
+    dateLabel: "Sunday, December 20",
+    title: "Christmas Program",
+    body: "The church family gathers for a Christmas program.",
+    details: ["6:00 PM"],
+  },
+  {
+    slug: "new-years-eve-service",
+    dateLabel: "Thursday, December 31",
+    title: "New Year's Eve Service",
+    body: "A service to close out the year together.",
+    details: ["8:00 PM"],
   },
 ] as const;
 
