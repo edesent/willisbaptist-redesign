@@ -1288,3 +1288,326 @@ p {
     max-width: 380px;
   }
 }
+
+/* ---------- Home hero: drone video + welcome panel ---------- */
+.cine-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(92svh, 900px);
+  padding: 120px 0 236px;
+  overflow: hidden;
+  color: #fff8f0;
+  background: var(--green-deep);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      0deg,
+      rgba(10, 22, 16, 0.9) 0%,
+      rgba(10, 22, 16, 0.6) 34%,
+      rgba(10, 22, 16, 0.1) 68%,
+      rgba(10, 22, 16, 0.3) 100%
+    ),
+    linear-gradient(90deg, rgba(10, 22, 16, 0.62) 0%, rgba(10, 22, 16, 0.2) 45%, rgba(10, 22, 16, 0) 68%);
+}
+
+.hero-video-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 248, 240, 0.4);
+  background: rgba(10, 22, 16, 0.4);
+  color: #fff8f0;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.hero-video-toggle:hover {
+  background: rgba(10, 22, 16, 0.7);
+}
+
+.hero-video-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.cine-hero .eyebrow {
+  color: #ecc98f;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+
+.cine-hero h1 {
+  max-width: 13ch;
+  font-size: clamp(3.2rem, 7.2vw, 6.6rem);
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.35);
+}
+
+.cine-lede {
+  max-width: 600px;
+  margin-top: 20px;
+  color: rgba(255, 248, 240, 0.9);
+  font-size: 1.14rem;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+}
+
+.cine-hero .button-primary {
+  background: #fff8f0;
+  color: var(--green-deep);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+}
+
+.cine-hero .button-secondary {
+  background: rgba(10, 22, 16, 0.25);
+  border-color: rgba(255, 248, 240, 0.55);
+  color: #fff8f0;
+  backdrop-filter: blur(4px);
+}
+
+.cine-times {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 14px;
+  max-width: 680px;
+  margin: 36px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 248, 240, 0.24);
+}
+
+.cine-times div {
+  margin-right: 28px;
+  padding-right: 28px;
+  border-right: 1px solid rgba(255, 248, 240, 0.24);
+}
+
+.cine-times div:last-child {
+  margin-right: 0;
+  padding-right: 0;
+  border-right: 0;
+}
+
+.cine-times dt {
+  color: #e3bf86;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cine-times dd {
+  margin: 2px 0 0;
+  font-family: var(--font-serif), serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.welcome-panel-wrap {
+  --overlap: 140px;
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * var(--overlap));
+  /* Clear over the video, then the same cream the next section starts with, so there is no seam */
+  background: linear-gradient(
+    180deg,
+    transparent var(--overlap),
+    rgba(255, 250, 244, 0.56) var(--overlap)
+  );
+}
+
+.welcome-panel {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr) 220px;
+  gap: 40px;
+  align-items: center;
+  padding: 34px 40px 34px 34px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+  box-shadow: 0 10px 30px rgba(24, 49, 38, 0.1);
+}
+
+.welcome-portrait {
+  position: relative;
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  aspect-ratio: 584 / 746;
+  margin-top: -84px;
+  overflow: hidden;
+  border: 6px solid var(--surface-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 24px 54px rgba(10, 22, 16, 0.3);
+}
+
+.welcome-portrait img {
+  object-fit: cover;
+}
+
+.welcome-word {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.welcome-word blockquote {
+  margin: 0;
+  color: var(--green-deep);
+  font-family: var(--font-serif), serif;
+  font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.welcome-sig {
+  margin-top: 16px;
+  font-weight: 700;
+}
+
+.welcome-sig span {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.welcome-word .text-link {
+  margin-top: 16px;
+}
+
+.hero-card.welcome-verse {
+  position: static;
+  grid-column: 1;
+  grid-row: 1;
+  width: auto;
+}
+
+@media (max-width: 1120px) {
+  .welcome-panel {
+    grid-template-columns: minmax(0, 1fr) 190px;
+    padding: 34px;
+  }
+
+  .welcome-word {
+    grid-column: 1;
+  }
+
+  .welcome-portrait {
+    grid-column: 2;
+  }
+
+  .hero-card.welcome-verse {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 820px) {
+  .cine-hero {
+    min-height: 0;
+    padding: 110px 0 196px;
+  }
+
+  .cine-hero h1 {
+    font-size: clamp(2.7rem, 11vw, 4.4rem);
+  }
+
+  .hero-media::after {
+    background: linear-gradient(
+      0deg,
+      rgba(10, 22, 16, 0.9) 0%,
+      rgba(10, 22, 16, 0.66) 50%,
+      rgba(10, 22, 16, 0.3) 100%
+    );
+  }
+
+  .cine-times dd {
+    font-size: 1.3rem;
+  }
+
+  .welcome-panel-wrap {
+    --overlap: 72px;
+  }
+
+  .welcome-panel {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 26px;
+    text-align: center;
+  }
+
+  .welcome-portrait,
+  .welcome-word {
+    grid-column: 1;
+  }
+
+  .welcome-word {
+    grid-row: 2;
+  }
+
+  .hero-card.welcome-verse {
+    grid-row: 3;
+  }
+
+  .welcome-portrait {
+    justify-self: center;
+    width: 170px;
+    margin-top: -96px;
+  }
+
+  .hero-video-toggle {
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 560px) {
+  .cine-hero .hero-actions .button {
+    flex: 1 1 100%;
+  }
+
+  .cine-times div {
+    margin-right: 18px;
+    padding-right: 18px;
+  }
+
+  .cine-times div:nth-child(2) {
+    margin-right: 0;
+    padding-right: 0;
+    border-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cine-hero .button {
+    transition: none;
+  }
+}

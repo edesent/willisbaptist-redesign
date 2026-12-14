@@ -21,6 +21,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { HeroVideo } from "@/components/HeroVideo";
 import {
   beliefs,
   contactCards,
@@ -137,52 +138,70 @@ function PageHero({
   );
 }
 
+// The three gatherings shown in the home hero; times come from serviceTimes in site.ts.
+const heroServiceTitles: string[] = ["Sunday School", "Morning Worship", "Wednesday Bible Study"];
+const heroServiceTimes = serviceTimes.filter((service) =>
+  heroServiceTitles.includes(service.title),
+);
+
 function HomePage() {
   return (
     <>
-      <section className="hero">
-        <div className="shell hero-shell">
-          <div className="hero-copy">
-            <p className="eyebrow">Willis, Michigan</p>
-            <h1>Welcome to Willis Baptist Church</h1>
-            <p className="hero-lede">
-              A local church family seeking to shine the light of the Gospel in the darkness of
-              this world through faithful preaching, warm fellowship, and ministry to our community.
-            </p>
-            <div className="hero-actions">
-              <Link className="button button-primary" href="/visit">
-                Plan a Visit <ArrowRight size={18} />
-              </Link>
-              <Link className="button button-secondary" href="/gospel">
-                Read the Gospel Message
-              </Link>
-            </div>
+      <section className="cine-hero">
+        <HeroVideo />
+        <div className="shell cine-hero-inner">
+          <p className="eyebrow">Willis, Michigan · Since 1979</p>
+          <h1>Welcome to Willis Baptist Church</h1>
+          <p className="cine-lede">
+            A local church family seeking to shine the light of the Gospel in the darkness of this
+            world through faithful preaching, warm fellowship, and ministry to our community.
+          </p>
+          <div className="hero-actions">
+            <Link className="button button-primary" href="/visit">
+              Plan a Visit <ArrowRight size={18} />
+            </Link>
+            <Link className="button button-secondary" href="/gospel">
+              Read the Gospel Message
+            </Link>
           </div>
+          <dl className="cine-times" aria-label="Service times">
+            {heroServiceTimes.map((service) => (
+              <div key={service.title}>
+                <dt>{service.title}</dt>
+                <dd>{service.time}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-          <div className="hero-visual">
-            <div className="hero-frame hero-frame-main">
-              <Image
-                src="/willis/anniversary.jpg"
-                alt="Dr. Jim McKinnies receiving recognition during a Willis Baptist Church anniversary celebration."
-                fill
-                priority
-                sizes="(max-width: 900px) 100vw, 38vw"
-              />
-            </div>
-            <div className="hero-frame hero-frame-portrait">
-              <Image
-                src="/willis/pastor.jpg"
-                alt="Portrait of Dr. Jim and Mrs. McKinnies."
-                fill
-                sizes="(max-width: 900px) 70vw, 18vw"
-              />
-            </div>
-            <aside className="hero-card">
-              <span className="hero-card-label">Scripture focus</span>
-              <blockquote>{site.verse}</blockquote>
-              <cite>{site.verseReference}</cite>
-            </aside>
+      <section className="welcome-panel-wrap">
+        <div className="shell welcome-panel">
+          <div className="welcome-portrait">
+            <Image
+              src="/willis/pastor.jpg"
+              alt="Portrait of Dr. Jim and Mrs. McKinnies."
+              fill
+              priority
+              sizes="(max-width: 820px) 170px, 220px"
+            />
           </div>
+          <div className="welcome-word">
+            <p className="eyebrow">A word from our pastor</p>
+            <blockquote>“{pastorQuote.text}”</blockquote>
+            <p className="welcome-sig">
+              {pastorQuote.author}
+              <span>Founding pastor, with Mrs. McKinnies</span>
+            </p>
+            <Link className="text-link" href="/legacy">
+              Our church&apos;s story <ArrowRight size={16} />
+            </Link>
+          </div>
+          <aside className="hero-card welcome-verse">
+            <span className="hero-card-label">Scripture focus</span>
+            <blockquote>{site.verse}</blockquote>
+            <cite>{site.verseReference}</cite>
+          </aside>
         </div>
       </section>
 
